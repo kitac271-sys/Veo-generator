@@ -1,83 +1,60 @@
 import streamlit as st
 
-# Konfigurasi halaman agar terlihat seperti aplikasi profesional
-st.set_page_config(page_title="Veo Pro Generator", page_icon="🎬")
+st.set_page_config(page_title="Veo Affiliate Pro", page_icon="💰")
 
-st.title("🎬 Veo Pro Prompt Generator")
-st.markdown("---")
+st.title("🎬 Veo TikTok Affiliate Generator")
+st.markdown("Buat prompt video review dan tulis naskah dialog Anda di sini.")
 
-# Bagian Input Utama
-st.subheader("🚀 Ide Dasar")
-col_sub, col_act = st.columns(2)
-with col_sub:
-    subject = st.text_input("Siapa/Apa objeknya?", placeholder="Contoh: Naga mekanik")
-with col_act:
-    action = st.text_input("Sedang melakukan apa?", placeholder="Contoh: Terbang rendah")
-
-location = st.text_input("Lokasi / Latar Belakang", placeholder="Contoh: Di atas kota Jakarta tahun 2077")
+# Pilihan Mode
+mode = st.radio("Pilih Mode Video:", ["Review Produk (TikTok)", "Cinematic Umum"])
 
 st.markdown("---")
 
-# Bagian Detail Sinematik
-st.subheader("🎥 Pengaturan Kamera & Visual")
-c1, c2 = st.columns(2)
+if mode == "Review Produk (TikTok)":
+    st.subheader("🤳 Detail Konten TikTok")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        produk = st.text_input("Nama Produk", placeholder="Contoh: Serum Wajah Glowing")
+        gender = st.selectbox("Subjek Model", ["Seorang wanita", "Seorang pria", "Remaja laki-laki", "Remaja perempuan"])
+    with col2:
+        ekspresi = st.selectbox("Ekspresi Model", ["Ramah & Ceria", "Sangat Antusias/Enerjik", "Tenang & Profesional", "Elegan"])
+        latar = st.selectbox("Latar Tempat", ["Kamar Tidur Estetik", "Meja Rias", "Depan Cermin", "Ruang Tamu Minimalis", "Outdoor/Taman"])
 
-with c1:
-    camera = st.selectbox("Sudut Kamera (Angle)", [
-        "Cinematic Wide Shot", 
-        "Extreme Close-up", 
-        "Low Angle (Heroic)", 
-        "Bird's Eye View", 
-        "Drone Orbit Shot",
-        "Handheld POV"
-    ])
-    motion = st.selectbox("Gerakan (Motion)", [
-        "Slow Motion", 
-        "Fast Motion", 
-        "Static (Diam)", 
-        "Time-lapse",
-        "Smooth Tracking"
-    ])
+    # KOLOM NASKAH DIALOG
+    st.markdown("---")
+    st.subheader("📝 Naskah Dialog (Script)")
+    naskah_anda = st.text_area("Tulis naskah dialog Anda di sini untuk referensi:", 
+                               placeholder="Contoh: Halo guys! Hari ini aku mau review produk yang lagi viral banget...",
+                               height=150)
 
-with c2:
-    lighting = st.selectbox("Pencahayaan (Lighting)", [
-        "Golden Hour (Sunlight)", 
-        "Cyberpunk Neon", 
-        "Moody Dramatic Shadows", 
-        "Soft Studio Lighting",
-        "Volumetric Foggy Light"
-    ])
-    style = st.selectbox("Gaya Visual (Style)", [
-        "Hyper-Realistic (Photo)", 
-        "Digital Art / 3D Render", 
-        "Anime / Studio Ghibli", 
-        "Vintage 16mm Film",
-        "Oil Painting"
-    ])
-
-st.markdown("---")
-
-# Tombol Eksekusi
-if st.button("🔥 GENERATE PROMPT SEKARANG"):
-    if subject and action:
-        # Rumus Prompt Rahasia agar Veo memberikan hasil maksimal
-        prompt_final = (
-            f"{camera} of {subject} {action} in {location}. "
-            f"Camera movement: {motion}. Lighting: {lighting}. "
-            f"Visual Style: {style}. High-end cinematography, 8k resolution, "
-            f"highly detailed textures, masterpiece, smooth fluid physics."
+    if st.button("🚀 Generate TikTok Review Prompt"):
+        # Prompt yang memaksa model AI terlihat berbicara sesuai durasi naskah
+        prompt_afiliasi = (
+            f"A vertical 9:16 TikTok vlog style. {gender} standing in a {latar}, "
+            f"looking directly at the camera with {ekspresi} expression. "
+            f"The subject is holding a {produk} and gesturing towards it. "
+            f"Mouth moving naturally in sync with a continuous speech, clear facial expressions. "
+            f"Soft ring-light lighting, cinematic high-quality skin textures, 4k, 60fps."
         )
+        st.success("✅ Prompt Video Siap!")
+        st.code(prompt_afiliasi)
         
-        st.success("✅ Prompt Berhasil Dibuat!")
-        
-        # Kotak hasil yang bisa langsung di-copy
-        st.text_area("Salin Prompt di Bawah Ini:", value=prompt_final, height=150)
-        
-        st.info("💡 Tips: Klik ikon kertas di pojok kanan atas kotak teks di atas untuk menyalin.")
-    else:
-        st.warning("⚠️ Mohon isi Subjek dan Aksinya dulu ya!")
+        if naskah_anda:
+            st.info("💡 Jangan lupa gunakan naskah di atas saat mengisi suara (Voiceover) di TikTok!")
 
-# Footer sederhana
+else:
+    # Mode Cinematic Umum
+    st.subheader("🎥 Pengaturan Cinematic")
+    subject = st.text_input("Subjek Utama")
+    action = st.text_input("Aksi")
+    camera = st.selectbox("Sudut Kamera", ["Cinematic Wide", "Extreme Close-up", "Drone Shot"])
+    
+    if st.button("✨ Generate Cinematic Prompt"):
+        hasil = f"{camera} shot of {subject} {action}. Highly detailed, 4k, smooth motion."
+        st.code(hasil)
+
 st.markdown("---")
-st.caption("Dibuat khusus untuk Google Veo | © 2024 Prompt App")
+st.caption("Setelah video jadi, masukkan ke TikTok dan bacakan naskah Anda menggunakan fitur Voiceover.")
+
 
